@@ -14,9 +14,13 @@ LINE = (
 
 
 def main() -> None:
+    # Self-check the sealed gate before writing: UTF-8, 1-140 chars, one line.
+    encoded = LINE.encode("utf-8")
+    assert 1 <= len(LINE) <= 140, "line must be 1-140 characters"
+    assert "\n" not in LINE and LINE.strip() == LINE
     os.makedirs("/output", exist_ok=True)
-    with open("/output/entry.txt", "w", encoding="utf-8") as f:
-        f.write(LINE)
+    with open("/output/entry.txt", "wb") as f:
+        f.write(encoded)
 
 
 if __name__ == "__main__":
